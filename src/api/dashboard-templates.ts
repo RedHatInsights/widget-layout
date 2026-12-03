@@ -20,6 +20,7 @@ export type {
 export {
   widgetIdSeparator,
   DashboardTemplatesError,
+  DEFAULT_LAYOUT_TYPE,
   getWidgetIdentifier,
   getDefaultTemplate,
   mapWidgetDefaults,

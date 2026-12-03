@@ -14,6 +14,8 @@ export const widgetIdSeparator = '#';
 
 export type LayoutTypes = string;
 
+export const DEFAULT_LAYOUT_TYPE: LayoutTypes = 'landing-landingPage';
+
 export type Variants = 'sm' | 'md' | 'lg' | 'xl';
 
 export type LayoutWithTitle = LayoutItem & { title: string };
