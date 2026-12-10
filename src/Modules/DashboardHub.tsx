@@ -10,7 +10,8 @@ import { notificationsAtom, useRemoveNotification } from '../state/notifications
 import { Route, Routes } from 'react-router-dom';
 import GenericDashboardPage from './GenericDashboardPage';
 import { backendFlagAtom, store } from '../state/store';
-import { IntlMessagesProvider, useChromeLocale } from '../shared/i18n';
+import { useChromeLocale } from '@redhat-cloud-services/frontend-components/useChromeLocale';
+import { IntlMessagesProvider } from '../shared/i18n';
 
 const DashboardHubInner = () => {
   const notifications = useAtomValue(notificationsAtom);
@@ -49,7 +50,7 @@ const DashboardHubInner = () => {
  * loaded directly by the shell.
  */
 const DashboardHub = () => {
-  const locale = useChromeLocale();
+  const locale = useChromeLocale() ?? 'en';
   return (
     <Provider store={store}>
       <IntlMessagesProvider locale={locale}>
