@@ -12,18 +12,17 @@ import { MemoryRouter } from 'react-router-dom';
  */
 jest.unmock('react-intl');
 
-
 Object.defineProperty(global, 'crypto', {
   value: { randomUUID: () => 'test-uuid-1234' },
 });
 
-const mockChromeLanguage = { value: undefined as string | undefined };
+const mockChromeLocale = { value: undefined as string | undefined };
 const chromeMock = () => ({
   auth: { getUser: jest.fn().mockResolvedValue({ identity: { user: { username: 'test-user' } } }) },
   analytics: { track: jest.fn() },
   visibilityFunctions: undefined,
-  get language() {
-    return mockChromeLanguage.value;
+  get locale() {
+    return mockChromeLocale.value;
   },
 });
 
@@ -40,9 +39,7 @@ jest.mock('../../messages/fr.json', () => ({
 }));
 
 jest.mock('@scalprum/react-core', () => ({
-  ScalprumComponent: ({ scope, module }: { scope: string; module: string }) => (
-    <div data-testid={`scalprum-${scope}-${module}`}>ScalprumWidget</div>
-  ),
+  ScalprumComponent: ({ scope, module }: { scope: string; module: string }) => <div data-testid={`scalprum-${scope}-${module}`}>ScalprumWidget</div>,
 }));
 
 jest.mock('@patternfly/widgetized-dashboard', () => ({
@@ -96,7 +93,6 @@ jest.mock('@patternfly/react-component-groups/dist/dynamic/PageHeader', () => ({
   default: ({ children }: { children: React.ReactNode }) => <div data-testid="page-header">{children}</div>,
 }));
 
-
 import DefaultRoute from '../Routes/Default/Default';
 import DashboardHub from './DashboardHub';
 
@@ -123,15 +119,15 @@ describe('federated entry locale boundaries', () => {
 });
 
 describe('catalog loading through the entry boundary', () => {
-  it('renders the French catalog when chrome reports language fr', async () => {
-    mockChromeLanguage.value = 'fr';
+  it('renders the French catalog when chrome reports locale fr', async () => {
+    mockChromeLocale.value = 'fr';
     try {
       render(<DefaultRoute layoutType="landing-landingPage" />);
       await waitFor(() => {
         expect(screen.getByText('Bonjour !')).toBeInTheDocument();
       });
     } finally {
-      mockChromeLanguage.value = undefined;
+      mockChromeLocale.value = undefined;
     }
   });
 });

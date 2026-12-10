@@ -13,7 +13,8 @@ import { LayoutTypes } from '../../api/dashboard-templates';
 import '../../App.scss';
 import Portal from '@redhat-cloud-services/frontend-components-notifications/Portal';
 import useChrome from '@redhat-cloud-services/frontend-components/useChrome';
-import { IntlMessagesProvider, useChromeLocale } from '../../shared/i18n';
+import { useChromeLocale } from '@redhat-cloud-services/frontend-components/useChromeLocale';
+import { IntlMessagesProvider } from '../../shared/i18n';
 import { resolvedWidgetMappingAtom } from '../../state/widgetMappingAtom';
 
 const DefaultRouteInner = (props: { layoutType: LayoutTypes }) => {
@@ -55,7 +56,7 @@ const DefaultRouteInner = (props: { layoutType: LayoutTypes }) => {
  * app's catalog loader.
  */
 const DefaultRoute = (props: { layoutType: LayoutTypes }) => {
-  const locale = useChromeLocale();
+  const locale = useChromeLocale() ?? 'en';
   return (
     <Provider store={store}>
       <IntlMessagesProvider locale={locale}>
