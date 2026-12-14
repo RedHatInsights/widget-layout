@@ -288,7 +288,9 @@
       "pullRequestUrl": "https://github.com/RedHatInsights/widget-layout/pull/400",
       "pullRequestBranch": "i18n/phrase-963e81e5544c2545-fr",
       "pullRequestBatchKey": "963e81e5544c25453f41ffaa6f643e53f58c85842b4ba065fee3e5f331fdedda",
-      "toolingCommitSha": "cb0006710f73dfe046b56a09dcf27ead6fc50cd8"
+      "toolingCommitSha": "cb0006710f73dfe046b56a09dcf27ead6fc50cd8",
+      "pullRequestFinalized": true,
+      "pullRequestMerged": true
     },
     "ja": {
       "phase": "pr-created",
@@ -301,7 +303,9 @@
       "pullRequestUrl": "https://github.com/RedHatInsights/widget-layout/pull/403",
       "pullRequestBranch": "i18n/phrase-963e81e5544c2545-ja",
       "pullRequestBatchKey": "963e81e5544c25453f41ffaa6f643e53f58c85842b4ba065fee3e5f331fdedda",
-      "toolingCommitSha": "c6df84e28ac78d42a092f08f7385ae3fa14017e7"
+      "toolingCommitSha": "c6df84e28ac78d42a092f08f7385ae3fa14017e7",
+      "pullRequestFinalized": true,
+      "pullRequestMerged": true
     },
     "ko": {
       "phase": "pr-created",
