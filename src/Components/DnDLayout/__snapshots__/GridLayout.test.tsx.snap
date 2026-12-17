@@ -188,6 +188,11 @@ exports[`GridLayout snapshots matches snapshot with widget mapping (loading) 1`]
         >
           My favorite services
         </span>
+        <a
+          href="/services"
+        >
+          View all services
+        </a>
       </div>
       <div
         data-testid="widget-tile-rhel-widget"
@@ -331,6 +336,11 @@ exports[`GridLayout snapshots matches snapshot with widgets and template 1`] = `
         >
           My favorite services
         </span>
+        <a
+          href="/services"
+        >
+          View all services
+        </a>
       </div>
       <div
         data-testid="widget-tile-rhel-widget"

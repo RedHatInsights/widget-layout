@@ -22,13 +22,13 @@ import {
   ToolbarGroup,
   ToolbarItem,
 } from '@patternfly/react-core';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { FormattedMessage, defineMessages, useIntl } from 'react-intl';
 import { CodeIcon, CopyIcon, EditAltIcon, EllipsisVIcon, PlusCircleIcon, PlusIcon, ThIcon, TimesIcon } from '@patternfly/react-icons';
 import { useAtom } from 'jotai';
 import { drawerExpandedAtom } from '../../state/drawerExpandedAtom';
 import { loadedLayoutTypeAtom, templateIdAtom } from '../../state/templateAtom';
-import { DEFAULT_LAYOUT_TYPE } from '../../api/dashboard-templates';
+import { BaseTemplate, DEFAULT_LAYOUT_TYPE } from '../../api/dashboard-templates';
 import { useApi } from '../../hooks/useApi';
 import useCurrentUser from '../../hooks/useCurrentUser';
 import { WarningModal } from '@patternfly/react-component-groups';
@@ -39,6 +39,7 @@ import { CreateModal } from '../CreateModal/CreateModal';
 import { ImportModal } from '../DashboardHub/ImportModal/ImportModal';
 import { DuplicateModal } from '../DuplicateModal/DuplicateModal';
 import ConversionBanner from './ConversionBanner';
+import { overlayField, useChromeWithFeoMessages } from '../../shared/feoLocalization';
 
 const messages = defineMessages({
   kebabDropdownToggle: {
@@ -100,6 +101,11 @@ const messages = defineMessages({
     id: 'widgetLayout.header.resetLayoutBody',
     description: 'Reset layout confirmation modal body',
     defaultMessage: 'All your widget customizations will be discarded.',
+  },
+  resetBaseLayout: {
+    id: 'widgetLayout.header.resetBaseLayout',
+    description: 'Name of the base layout used when resetting the dashboard',
+    defaultMessage: 'Default layout: {name}',
   },
   resetToDefault: {
     id: 'widgetLayout.header.resetToDefault',
@@ -302,6 +308,35 @@ export const KebabDropdown = ({ layoutType }: { layoutType?: string }) => {
   );
 };
 
+const ResetBaseLayout = ({ layoutType }: { layoutType: string }) => {
+  const { getBaseDashboardTemplate } = useApi();
+  const { feoMessages } = useChromeWithFeoMessages();
+  const [baseTemplate, setBaseTemplate] = useState<BaseTemplate>();
+
+  useEffect(() => {
+    let cancelled = false;
+    setBaseTemplate(undefined);
+    getBaseDashboardTemplate(layoutType)
+      .then((template) => {
+        if (!cancelled) setBaseTemplate(template);
+      })
+      .catch(() => {
+        // The name is supplemental; the existing reset dialog works without it.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [getBaseDashboardTemplate, layoutType]);
+
+  if (!baseTemplate?.displayName) return null;
+  const name = overlayField(baseTemplate.displayName, baseTemplate.i18nKey, 'displayName', feoMessages);
+  return (
+    <Content component="p">
+      <FormattedMessage {...messages.resetBaseLayout} values={{ name }} />
+    </Content>
+  );
+};
+
 export const Controls = ({ layoutType }: { layoutType?: string }) => {
   const intl = useIntl();
   const [isOpen, setIsOpen] = useState(false);
@@ -337,6 +372,7 @@ export const Controls = ({ layoutType }: { layoutType?: string }) => {
         }}
       >
         <FormattedMessage {...messages.resetLayoutBody} />
+        {isOpen && !isStaleSelection && <ResetBaseLayout key={resolvedLayoutType} layoutType={resolvedLayoutType} />}
       </WarningModal>
       <ToolbarGroup className="pf-v6-u-flex-direction-column-reverse pf-v6-u-flex-direction-row-reverse-on-md pf-v6-u-flex-direction-row-on-lg">
         <ToolbarItem>

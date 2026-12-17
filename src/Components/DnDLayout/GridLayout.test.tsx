@@ -1,6 +1,9 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { Provider, createStore } from 'jotai';
+import { IntlProvider } from 'react-intl';
+import AddWidgetDrawer from '../WidgetDrawer/WidgetDrawer';
+import { drawerExpandedAtom } from '../../state/drawerExpandedAtom';
 import GridLayout from './GridLayout';
 import convertWidgetMapping from './ConvertWidgetMapping';
 import { widgetMappingAtom } from '../../state/widgetMappingAtom';
@@ -15,11 +18,14 @@ Object.defineProperty(global, 'crypto', {
 
 // --- Mocks ---
 
+let mockFeoMessages: Record<string, string> | undefined;
+
 jest.mock('@redhat-cloud-services/frontend-components/useChrome', () => ({
   __esModule: true,
   default: () => ({
     auth: { getUser: jest.fn().mockResolvedValue({ identity: { user: { username: 'test-user' } } }) },
     analytics: { track: jest.fn() },
+    feoMessages: mockFeoMessages,
   }),
 }));
 
@@ -39,6 +45,9 @@ jest.mock('@patternfly/widgetized-dashboard', () => ({
         <div key={type} data-testid={`widget-tile-${type}`}>
           <span data-testid={`widget-icon-${type}`}>{widgetMapping[type]?.config?.icon}</span>
           <span data-testid={`widget-title-${type}`}>{widgetMapping[type]?.config?.title}</span>
+          {widgetMapping[type]?.config?.headerLink?.href && (
+            <a href={widgetMapping[type].config.headerLink.href}>{widgetMapping[type].config.headerLink.title}</a>
+          )}
         </div>
       ))}
     </div>
@@ -49,6 +58,7 @@ jest.mock('@patternfly/widgetized-dashboard', () => ({
 
 const mockScalprumMapping: ScalprumWidgetMapping = {
   'favorite-services': {
+    i18nKey: 'widget.chrome.chrome.favoriteServices.default',
     scope: 'chrome',
     module: './FavoriteServices',
     importName: 'default',
@@ -208,10 +218,10 @@ describe('GridLayout rendering states', () => {
 
   it('hides empty state while a widget is being dragged (drop-in progress)', () => {
     const emptyTemplate = { sm: [], md: [], lg: [], xl: [] };
-    renderWithStore(
-      <GridLayout template={emptyTemplate} saveTemplate={mockSaveTemplate} isLoaded={true} />,
-      { widgetMapping: mockScalprumMapping, currentDropInItem: 'rhel-widget' }
-    );
+    renderWithStore(<GridLayout template={emptyTemplate} saveTemplate={mockSaveTemplate} isLoaded={true} />, {
+      widgetMapping: mockScalprumMapping,
+      currentDropInItem: 'rhel-widget',
+    });
     expect(screen.queryByText('No dashboard content')).not.toBeInTheDocument();
   });
 
@@ -252,5 +262,53 @@ describe('GridLayout snapshots', () => {
       layoutVariant: 'xl',
     });
     expect(container).toMatchSnapshot();
+  });
+});
+
+describe('FEO widget labels', () => {
+  afterEach(() => {
+    mockFeoMessages = undefined;
+  });
+
+  it('updates grid and drawer labels, keeping English for an untranslated link and preserving widget identity', () => {
+    const prefix = 'widget.chrome.chrome.favoriteServices.default';
+    mockFeoMessages = {
+      [`${prefix}.title`]: 'Mes services favoris',
+      [`${prefix}.headerLink.title`]: 'Voir tous les services',
+      [`${prefix}.headerLink.href`]: '/not-a-real-route',
+    };
+    const store = createStore();
+    store.set(widgetMappingAtom, mockScalprumMapping);
+    store.set(drawerExpandedAtom, true);
+    const saveTemplate = jest.fn();
+    const page = () => (
+      <IntlProvider locale="en">
+        <Provider store={store}>
+          <AddWidgetDrawer />
+          <GridLayout {...defaultGridLayoutProps} saveTemplate={saveTemplate} />
+        </Provider>
+      </IntlProvider>
+    );
+    const { rerender } = render(page());
+    expect(screen.getAllByText('Mes services favoris')).toHaveLength(2);
+    expect(screen.getByRole('link', { name: 'Voir tous les services' })).toHaveAttribute('href', '/services');
+    expect(screen.getByTestId('widget-tile-favorite-services')).toBeInTheDocument();
+
+    mockFeoMessages = { [`${prefix}.title`]: '我的收藏服务', [`${prefix}.headerLink.title`]: '查看所有服务' };
+    rerender(page());
+    expect(screen.getAllByText('我的收藏服务')).toHaveLength(2);
+    expect(screen.getByRole('link', { name: '查看所有服务' })).toHaveAttribute('href', '/services');
+    expect(screen.queryByText('Mes services favoris')).not.toBeInTheDocument();
+
+    mockFeoMessages = { [`${prefix}.title`]: '我的收藏服务', [`${prefix}.headerLink.title`]: ' ' };
+    rerender(page());
+    expect(screen.getAllByText('我的收藏服务')).toHaveLength(2);
+    expect(screen.getByRole('link', { name: 'View all services' })).toHaveAttribute('href', '/services');
+
+    mockFeoMessages = undefined;
+    rerender(page());
+    expect(screen.getAllByText('My favorite services')).toHaveLength(2);
+    expect(store.get(widgetMappingAtom)['favorite-services'].config?.title).toBe('My favorite services');
+    expect(saveTemplate).not.toHaveBeenCalled();
   });
 });

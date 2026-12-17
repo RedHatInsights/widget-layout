@@ -23,6 +23,7 @@ import HeaderIcon from '../Icons/HeaderIcon';
 import { WidgetConfiguration } from '../../api/dashboard-templates';
 import { currentlyUsedWidgetsAtom } from '../../state/currentlyUsedWidgetsAtom';
 import { FormattedMessage, defineMessages, useIntl } from 'react-intl';
+import { overlayWidgetTitle, useChromeWithFeoMessages } from '../../shared/feoLocalization';
 import './WidgetDrawer.scss';
 
 const messages = defineMessages({
@@ -43,7 +44,7 @@ export type AddWidgetDrawerProps = React.PropsWithChildren<{
   dismissible?: boolean;
 }>;
 
-const WidgetWrapper = ({ widgetType, config }: React.PropsWithChildren<{ widgetType: string; config?: WidgetConfiguration }>) => {
+const WidgetWrapper = ({ widgetType, config, title }: { widgetType: string; config?: WidgetConfiguration; title?: string }) => {
   const intl = useIntl();
   const setDropInItem = useSetAtom(currentDropInItemAtom);
   const headerActions = (
@@ -87,7 +88,7 @@ const WidgetWrapper = ({ widgetType, config }: React.PropsWithChildren<{ widgetT
           <div className="pf-v6-u-align-self-flex-start widg-c-icon--header pf-v6-u-mr-sm">
             <HeaderIcon icon={config?.icon} />
           </div>
-          <CardTitle className="pf-v6-u-align-self-flex-start">{config?.title || widgetType}</CardTitle>
+          <CardTitle className="pf-v6-u-align-self-flex-start">{title || widgetType}</CardTitle>
         </Flex>
       </CardHeader>
     </Card>
@@ -97,6 +98,7 @@ const WidgetWrapper = ({ widgetType, config }: React.PropsWithChildren<{ widgetT
 const AddWidgetDrawer = ({ children }: AddWidgetDrawerProps) => {
   const [isOpen, toggleOpen] = useAtom(drawerExpandedAtom);
   const widgetMapping = useAtomValue(widgetMappingAtom);
+  const { feoMessages } = useChromeWithFeoMessages();
   const currentlyUsedWidgets = useAtomValue(currentlyUsedWidgetsAtom);
 
   const filteredWidgetMapping = Object.entries(widgetMapping).filter(([type]) => !currentlyUsedWidgets.includes(type));
@@ -120,11 +122,11 @@ const AddWidgetDrawer = ({ children }: AddWidgetDrawerProps) => {
         </SplitItem>
       </Split>
       <Gallery className="widg-l-gallery pf-v6-u-pt-sm" hasGutter>
-        {filteredWidgetMapping.map(([type, { config }], i) => {
+        {filteredWidgetMapping.map(([type, { config, i18nKey }]) => {
+          const title = overlayWidgetTitle(config?.title, i18nKey, feoMessages);
           return (
-            <GalleryItem key={i}>
-              <WidgetWrapper widgetType={type} config={config} />
-              {/* </WidgetWrapper> */}
+            <GalleryItem key={type}>
+              <WidgetWrapper widgetType={type} config={config} title={title} />
             </GalleryItem>
           );
         })}
