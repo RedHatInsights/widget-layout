@@ -12,7 +12,7 @@ import { currentDropInItemAtom } from '../../state/currentDropInItemAtom';
 import { ExtendedTemplateConfig as LocalExtendedTemplateConfig } from '../../api/dashboard-templates';
 import { Button, EmptyState, EmptyStateActions, EmptyStateBody, EmptyStateVariant, PageSection } from '@patternfly/react-core';
 import { ExternalLinkAltIcon, GripVerticalIcon, PlusCircleIcon } from '@patternfly/react-icons';
-import useChrome from '@redhat-cloud-services/frontend-components/useChrome';
+import { useChromeWithFeoMessages } from '../../shared/feoLocalization';
 import { drawerExpandedAtom } from '../../state/drawerExpandedAtom';
 import { currentlyUsedWidgetsAtom } from '../../state/currentlyUsedWidgetsAtom';
 import { ExtendedTemplateConfig, GridLayout as PatternFlyGridLayout, Variants } from '@patternfly/widgetized-dashboard';
@@ -83,10 +83,10 @@ const GridLayout = ({ template, saveTemplate, isLoaded, isLayoutLocked = false, 
   const setCurrentlyUsedWidgets = useSetAtom(currentlyUsedWidgetsAtom);
   const setDrawerExpanded = useSetAtom(drawerExpandedAtom);
   const currentDropInItem = useAtomValue(currentDropInItemAtom);
-  const { analytics } = useChrome();
+  const { analytics, feoMessages } = useChromeWithFeoMessages();
 
   // Convert Scalprum mapping to PatternFly mapping
-  const widgetMapping = useMemo(() => convertWidgetMapping(scalprumWidgetMapping), [scalprumWidgetMapping]);
+  const widgetMapping = useMemo(() => convertWidgetMapping(scalprumWidgetMapping, feoMessages), [scalprumWidgetMapping, feoMessages]);
 
   // Convert local ExtendedTemplateConfig to PatternFly ExtendedTemplateConfig
   const patternFlyTemplate: ExtendedTemplateConfig = useMemo(() => {

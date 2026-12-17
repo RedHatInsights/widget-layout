@@ -41,6 +41,7 @@ export type PartialExtendedTemplateConfig = Partial<ExtendedTemplateConfig>;
 export type BaseTemplate = {
   name: string;
   displayName: string;
+  i18nKey?: string;
   templateConfig: TemplateConfig;
 };
 
@@ -113,6 +114,7 @@ export type WidgetConfiguration = {
 
 export type WidgetMapping = {
   [key: string]: Pick<ScalprumComponentProps, 'scope' | 'module' | 'importName'> & {
+    i18nKey?: string;
     defaults: WidgetDefaults;
     config?: WidgetConfiguration;
   };
@@ -145,7 +147,7 @@ export async function getBaseDashboardTemplate(): Promise<BaseTemplate[]>;
 export async function getBaseDashboardTemplate(type: LayoutTypes): Promise<BaseTemplate>;
 export async function getBaseDashboardTemplate(type?: LayoutTypes): Promise<BaseTemplate | BaseTemplate[]> {
   if (type) {
-    const resp = await fetch(`${API_BASE}/base-templates/${type}`, {
+    const resp = await fetch(`${API_BASE}/base-templates/${encodeURIComponent(type)}`, {
       method: 'GET',
       headers: getRequestHeaders(),
     });

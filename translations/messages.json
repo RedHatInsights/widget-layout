@@ -375,6 +375,10 @@
     "defaultMessage": "kebab dropdown toggle",
     "description": "Kebab dropdown toggle aria label"
   },
+  "widgetLayout.header.resetBaseLayout": {
+    "defaultMessage": "Default layout: {name}",
+    "description": "Name of the base layout used when resetting the dashboard"
+  },
   "widgetLayout.header.resetLayoutBody": {
     "defaultMessage": "All your widget customizations will be discarded.",
     "description": "Reset layout confirmation modal body"
