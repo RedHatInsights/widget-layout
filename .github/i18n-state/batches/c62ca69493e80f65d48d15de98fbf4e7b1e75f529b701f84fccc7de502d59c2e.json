@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "key": "c62ca69493e80f65d48d15de98fbf4e7b1e75f529b701f84fccc7de502d59c2e",
-  "phase": "creating",
+  "phase": "importing",
   "repository": "RedHatInsights/widget-layout",
   "baseRef": "master",
   "sourceCommit": "566a9477ea5aec1cd1135a0d31ed0c2ed429ed43",
@@ -44,7 +44,104 @@
     }
   },
   "createdAt": "2026-12-18T05:23:50.439Z",
-  "jobs": [],
+  "jobs": [
+    {
+      "uid": "eJIZelV71xR8vWZYcnlGm2",
+      "status": "NEW",
+      "providers": [],
+      "targetLang": "zh_cn",
+      "workflowLevel": 1,
+      "workflowStep": {
+        "name": "Translation",
+        "id": "225677",
+        "uid": "Vm1j1nqsDSxM343cSZb17g",
+        "order": 10,
+        "lqaEnabled": true
+      },
+      "filename": "widget-layout.ui.en.json",
+      "fullFilename": "widget-layout.ui.en.json",
+      "dateDue": null,
+      "dateCreated": "2026-12-18T05:23:55+0000",
+      "updateSourceDate": null,
+      "imported": false,
+      "jobAssignedEmailTemplate": null,
+      "notificationIntervalInMinutes": 0,
+      "continuous": false,
+      "sourceFileUid": "tUyx0l7ABHhFaGw7CN01Ec"
+    },
+    {
+      "uid": "iUoHHIw0cSOFaydHa4PA97",
+      "status": "NEW",
+      "providers": [],
+      "targetLang": "fr",
+      "workflowLevel": 1,
+      "workflowStep": {
+        "name": "Translation",
+        "id": "225677",
+        "uid": "Vm1j1nqsDSxM343cSZb17g",
+        "order": 10,
+        "lqaEnabled": true
+      },
+      "filename": "widget-layout.ui.en.json",
+      "fullFilename": "widget-layout.ui.en.json",
+      "dateDue": null,
+      "dateCreated": "2026-12-18T05:23:56+0000",
+      "updateSourceDate": null,
+      "imported": false,
+      "jobAssignedEmailTemplate": null,
+      "notificationIntervalInMinutes": 0,
+      "continuous": false,
+      "sourceFileUid": "tUyx0l7ABHhFaGw7CN01Ec"
+    },
+    {
+      "uid": "Wyr210Iuhtzeh4KUef9Ho4",
+      "status": "NEW",
+      "providers": [],
+      "targetLang": "ko",
+      "workflowLevel": 1,
+      "workflowStep": {
+        "name": "Translation",
+        "id": "225677",
+        "uid": "Vm1j1nqsDSxM343cSZb17g",
+        "order": 10,
+        "lqaEnabled": true
+      },
+      "filename": "widget-layout.ui.en.json",
+      "fullFilename": "widget-layout.ui.en.json",
+      "dateDue": null,
+      "dateCreated": "2026-12-18T05:23:56+0000",
+      "updateSourceDate": null,
+      "imported": false,
+      "jobAssignedEmailTemplate": null,
+      "notificationIntervalInMinutes": 0,
+      "continuous": false,
+      "sourceFileUid": "tUyx0l7ABHhFaGw7CN01Ec"
+    },
+    {
+      "uid": "fFoiOCLTBhp1jafdLmqU15",
+      "status": "NEW",
+      "providers": [],
+      "targetLang": "ja",
+      "workflowLevel": 1,
+      "workflowStep": {
+        "name": "Translation",
+        "id": "225677",
+        "uid": "Vm1j1nqsDSxM343cSZb17g",
+        "order": 10,
+        "lqaEnabled": true
+      },
+      "filename": "widget-layout.ui.en.json",
+      "fullFilename": "widget-layout.ui.en.json",
+      "dateDue": null,
+      "dateCreated": "2026-12-18T05:23:56+0000",
+      "updateSourceDate": null,
+      "imported": false,
+      "jobAssignedEmailTemplate": null,
+      "notificationIntervalInMinutes": 0,
+      "continuous": false,
+      "sourceFileUid": "tUyx0l7ABHhFaGw7CN01Ec"
+    }
+  ],
   "warningCount": 0,
   "locales": {
     "fr": {
@@ -59,5 +156,6 @@
     "zh_cn": {
       "phase": "pending"
     }
-  }
+  },
+  "importAsyncRequestId": "1959351920"
 }
