@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "key": "c62ca69493e80f65d48d15de98fbf4e7b1e75f529b701f84fccc7de502d59c2e",
-  "phase": "importing",
+  "phase": "ready",
   "repository": "RedHatInsights/widget-layout",
   "baseRef": "master",
   "sourceCommit": "566a9477ea5aec1cd1135a0d31ed0c2ed429ed43",
@@ -47,99 +47,187 @@
   "jobs": [
     {
       "uid": "eJIZelV71xR8vWZYcnlGm2",
+      "innerId": "79",
       "status": "NEW",
       "providers": [],
+      "sourceLang": "en_us",
       "targetLang": "zh_cn",
       "workflowLevel": 1,
       "workflowStep": {
         "name": "Translation",
         "id": "225677",
-        "uid": "Vm1j1nqsDSxM343cSZb17g",
         "order": 10,
-        "lqaEnabled": true
+        "workflowLevel": 1
       },
       "filename": "widget-layout.ui.en.json",
       "fullFilename": "widget-layout.ui.en.json",
       "dateDue": null,
-      "dateCreated": "2026-12-18T05:23:55+0000",
+      "wordsCount": 607,
+      "beginIndex": 0,
+      "endIndex": 129,
+      "isParentJobSplit": false,
       "updateSourceDate": null,
-      "imported": false,
-      "jobAssignedEmailTemplate": null,
-      "notificationIntervalInMinutes": 0,
+      "updateTargetDate": null,
+      "dateCreated": "2026-12-18T05:23:55+0000",
+      "jobReference": {
+        "uid": "dOhXsTJlKTpq2ZOtSx8Ou2",
+        "filename": "widget-layout.ui.en.json",
+        "fullFilename": "widget-layout.ui.en.json"
+      },
+      "project": {
+        "name": "hcc-ui",
+        "uid": "LFsYhKphLpXQ0WWa47VZ19"
+      },
+      "lastWorkflowLevel": 1,
+      "workUnit": null,
+      "importStatus": {
+        "status": "OK",
+        "errorMessage": null
+      },
+      "imported": true,
       "continuous": false,
-      "sourceFileUid": "tUyx0l7ABHhFaGw7CN01Ec"
+      "continuousJobInfo": null,
+      "originalFileDirectory": "",
+      "allWorkflowStepsSplit": true,
+      "serverTaskId": "9UbA4ChNQ0pS6CAR0_dc12"
     },
     {
       "uid": "iUoHHIw0cSOFaydHa4PA97",
+      "innerId": "80",
       "status": "NEW",
       "providers": [],
+      "sourceLang": "en_us",
       "targetLang": "fr",
       "workflowLevel": 1,
       "workflowStep": {
         "name": "Translation",
         "id": "225677",
-        "uid": "Vm1j1nqsDSxM343cSZb17g",
         "order": 10,
-        "lqaEnabled": true
+        "workflowLevel": 1
       },
       "filename": "widget-layout.ui.en.json",
       "fullFilename": "widget-layout.ui.en.json",
       "dateDue": null,
-      "dateCreated": "2026-12-18T05:23:56+0000",
+      "wordsCount": 607,
+      "beginIndex": 0,
+      "endIndex": 129,
+      "isParentJobSplit": false,
       "updateSourceDate": null,
-      "imported": false,
-      "jobAssignedEmailTemplate": null,
-      "notificationIntervalInMinutes": 0,
+      "updateTargetDate": null,
+      "dateCreated": "2026-12-18T05:23:56+0000",
+      "jobReference": {
+        "uid": "0KOzGebocnNheOGsFrq6x7",
+        "filename": "widget-layout.ui.en.json",
+        "fullFilename": "widget-layout.ui.en.json"
+      },
+      "project": {
+        "name": "hcc-ui",
+        "uid": "LFsYhKphLpXQ0WWa47VZ19"
+      },
+      "lastWorkflowLevel": 1,
+      "workUnit": null,
+      "importStatus": {
+        "status": "OK",
+        "errorMessage": null
+      },
+      "imported": true,
       "continuous": false,
-      "sourceFileUid": "tUyx0l7ABHhFaGw7CN01Ec"
+      "continuousJobInfo": null,
+      "originalFileDirectory": "",
+      "allWorkflowStepsSplit": true,
+      "serverTaskId": "4thBMrRQUx2r3jOq_dc11"
     },
     {
       "uid": "Wyr210Iuhtzeh4KUef9Ho4",
+      "innerId": "81",
       "status": "NEW",
       "providers": [],
+      "sourceLang": "en_us",
       "targetLang": "ko",
       "workflowLevel": 1,
       "workflowStep": {
         "name": "Translation",
         "id": "225677",
-        "uid": "Vm1j1nqsDSxM343cSZb17g",
         "order": 10,
-        "lqaEnabled": true
+        "workflowLevel": 1
       },
       "filename": "widget-layout.ui.en.json",
       "fullFilename": "widget-layout.ui.en.json",
       "dateDue": null,
-      "dateCreated": "2026-12-18T05:23:56+0000",
+      "wordsCount": 607,
+      "beginIndex": 0,
+      "endIndex": 129,
+      "isParentJobSplit": false,
       "updateSourceDate": null,
-      "imported": false,
-      "jobAssignedEmailTemplate": null,
-      "notificationIntervalInMinutes": 0,
+      "updateTargetDate": null,
+      "dateCreated": "2026-12-18T05:23:56+0000",
+      "jobReference": {
+        "uid": "2y7BiVe4WY8EdhtgmOumv2",
+        "filename": "widget-layout.ui.en.json",
+        "fullFilename": "widget-layout.ui.en.json"
+      },
+      "project": {
+        "name": "hcc-ui",
+        "uid": "LFsYhKphLpXQ0WWa47VZ19"
+      },
+      "lastWorkflowLevel": 1,
+      "workUnit": null,
+      "importStatus": {
+        "status": "OK",
+        "errorMessage": null
+      },
+      "imported": true,
       "continuous": false,
-      "sourceFileUid": "tUyx0l7ABHhFaGw7CN01Ec"
+      "continuousJobInfo": null,
+      "originalFileDirectory": "",
+      "allWorkflowStepsSplit": true,
+      "serverTaskId": "JiSu6IxiEKar3jOq_dc12"
     },
     {
       "uid": "fFoiOCLTBhp1jafdLmqU15",
+      "innerId": "82",
       "status": "NEW",
       "providers": [],
+      "sourceLang": "en_us",
       "targetLang": "ja",
       "workflowLevel": 1,
       "workflowStep": {
         "name": "Translation",
         "id": "225677",
-        "uid": "Vm1j1nqsDSxM343cSZb17g",
         "order": 10,
-        "lqaEnabled": true
+        "workflowLevel": 1
       },
       "filename": "widget-layout.ui.en.json",
       "fullFilename": "widget-layout.ui.en.json",
       "dateDue": null,
-      "dateCreated": "2026-12-18T05:23:56+0000",
+      "wordsCount": 607,
+      "beginIndex": 0,
+      "endIndex": 129,
+      "isParentJobSplit": false,
       "updateSourceDate": null,
-      "imported": false,
-      "jobAssignedEmailTemplate": null,
-      "notificationIntervalInMinutes": 0,
+      "updateTargetDate": null,
+      "dateCreated": "2026-12-18T05:23:56+0000",
+      "jobReference": {
+        "uid": "sHVWujs1X9TReOZkN3KM94",
+        "filename": "widget-layout.ui.en.json",
+        "fullFilename": "widget-layout.ui.en.json"
+      },
+      "project": {
+        "name": "hcc-ui",
+        "uid": "LFsYhKphLpXQ0WWa47VZ19"
+      },
+      "lastWorkflowLevel": 1,
+      "workUnit": null,
+      "importStatus": {
+        "status": "OK",
+        "errorMessage": null
+      },
+      "imported": true,
       "continuous": false,
-      "sourceFileUid": "tUyx0l7ABHhFaGw7CN01Ec"
+      "continuousJobInfo": null,
+      "originalFileDirectory": "",
+      "allWorkflowStepsSplit": true,
+      "serverTaskId": "wFb0e5dipB7S6CAR0_dc12"
     }
   ],
   "warningCount": 0,
