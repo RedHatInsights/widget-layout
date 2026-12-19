@@ -26,19 +26,19 @@
     "extract:messages": "npx @formatjs/cli extract 'src/**/*.{ts,tsx}' --ignore '**/*.test.*' --ignore '**/__tests__/**' --ignore '**/__mocks__/**' --out-file ./translations/messages.json"
   },
   "dependencies": {
-    "@patternfly/react-code-editor": "^6.4.1",
-    "@patternfly/react-component-groups": "^6.4.0",
-    "@patternfly/react-core": "^6.4.1",
-    "@patternfly/widgetized-dashboard": "1.0.0-prerelease.6",
-    "@redhat-cloud-services/frontend-components": "^7.13.0",
-    "@redhat-cloud-services/frontend-components-notifications": "^6.3.1",
-    "@unleash/proxy-client-react": "^5.0.1",
+    "@patternfly/react-code-editor": "^6.7.0",
+    "@patternfly/react-component-groups": "^6.7.0",
+    "@patternfly/react-core": "^6.7.0",
+    "@patternfly/widgetized-dashboard": "1.0.0-prerelease.7",
+    "@redhat-cloud-services/frontend-components": "^7.15.3",
+    "@redhat-cloud-services/frontend-components-notifications": "^6.12.3",
+    "@unleash/proxy-client-react": "^5.1.0",
     "awesome-debounce-promise": "^2.1.0",
     "classnames": "^2.5.1",
-    "jotai": "^2.18.1",
+    "jotai": "^2.20.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-grid-layout": "^2.2.2",
+    "react-grid-layout": "^2.4.0",
     "react-router-dom": "^6.30.3"
   },
   "devDependencies": {
