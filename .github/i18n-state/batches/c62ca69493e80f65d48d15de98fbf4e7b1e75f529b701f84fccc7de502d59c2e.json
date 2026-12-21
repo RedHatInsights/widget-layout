@@ -244,10 +244,20 @@
   "warningCount": 0,
   "locales": {
     "fr": {
-      "phase": "exporting",
+      "phase": "pr-created",
       "toolingCommitShas": [
         "ccec705790d01df34880ccd67aa34315541582ac"
-      ]
+      ],
+      "validationErrors": [
+        "ICU argument mismatches: \"widgetLayout.deleteModal.title\": source [name], target []"
+      ],
+      "validationWarnings": [],
+      "pullRequestBodyDigest": "6cc37c1ac2f2760764cf6e3dc2a679de9f33e08c37f0f8da21c541ede11dd217",
+      "pullRequestUrl": "https://github.com/RedHatInsights/widget-layout/pull/411",
+      "pullRequestBranch": "i18n/phrase-c62ca69493e80f65-fr",
+      "pullRequestBatchKey": "c62ca69493e80f65d48d15de98fbf4e7b1e75f529b701f84fccc7de502d59c2e",
+      "pullRequestAssigneesPending": true,
+      "toolingCommitSha": "ccec705790d01df34880ccd67aa34315541582ac"
     },
     "ja": {
       "phase": "pending"
