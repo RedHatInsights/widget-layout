@@ -93,6 +93,7 @@
   "widgetLayout.header.greetingNamed": "您好， {name}",
   "widgetLayout.header.importFromConfigString": "从配置字符串导入",
   "widgetLayout.header.kebabDropdownToggle": "垂直三点菜单开关",
+  "widgetLayout.header.resetBaseLayout": "默认布局：{name}",
   "widgetLayout.header.resetLayoutBody": "您对小部件的所有自定义设置都将被丢弃。",
   "widgetLayout.header.resetLayoutCheckbox": "我理解这个行动是无法撤销的。",
   "widgetLayout.header.resetLayoutConfirm": "重置布局",
