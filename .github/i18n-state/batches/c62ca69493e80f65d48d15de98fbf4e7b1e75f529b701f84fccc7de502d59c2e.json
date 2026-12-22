@@ -48,7 +48,7 @@
     {
       "uid": "eJIZelV71xR8vWZYcnlGm2",
       "innerId": "79",
-      "status": "NEW",
+      "status": "COMPLETED",
       "providers": [],
       "sourceLang": "en_us",
       "targetLang": "zh_cn",
@@ -197,8 +197,19 @@
     {
       "uid": "fFoiOCLTBhp1jafdLmqU15",
       "innerId": "82",
-      "status": "NEW",
-      "providers": [],
+      "status": "COMPLETED",
+      "providers": [
+        {
+          "type": "USER",
+          "id": "346709",
+          "uid": "MYSlpMIGEX95ax0xNc3sb1",
+          "userName": "kemorigu",
+          "firstName": "Keiko",
+          "lastName": "Moriguchi",
+          "email": "kemorigu@redhat.com",
+          "active": true
+        }
+      ],
       "sourceLang": "en_us",
       "targetLang": "ja",
       "workflowLevel": 1,
