@@ -283,8 +283,10 @@
       "pullRequestUrl": "https://github.com/RedHatInsights/widget-layout/pull/412",
       "pullRequestBranch": "i18n/phrase-c62ca69493e80f65-ja",
       "pullRequestBatchKey": "c62ca69493e80f65d48d15de98fbf4e7b1e75f529b701f84fccc7de502d59c2e",
-      "pullRequestAssigneesPending": true,
-      "toolingCommitSha": "c549c770bd28395412679c79a5c5eac206a21344"
+      "toolingCommitSha": "c549c770bd28395412679c79a5c5eac206a21344",
+      "pullRequestAssignees": [
+        "petrsimon"
+      ]
     },
     "ko": {
       "phase": "pending"
