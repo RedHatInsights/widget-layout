@@ -315,7 +315,9 @@
       "toolingCommitSha": "ce43489058afb5b7bb20bd1ba1e770f882525c96",
       "pullRequestAssignees": [
         "petrsimon"
-      ]
+      ],
+      "pullRequestFinalized": true,
+      "pullRequestMerged": true
     },
     "zh_cn": {
       "phase": "pr-created",
